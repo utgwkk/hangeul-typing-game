@@ -26,6 +26,8 @@ function consonantToKeys(consonant: string): string {
  *  Non-Hangul characters are returned as-is. Spaces are shown as '⎵'. */
 export function syllableToKeys(char: string): string {
   if (char === ' ') return '⎵';
+  // Standalone compatibility jamo (U+3131–U+3163) used in jamo mode.
+  if (/[ㄱ-ㅣ]/.test(char)) return jamoToKeyStr(char);
   const syllable = decomposeSyllable(char);
   if (!syllable) return char;
   let result = '';
