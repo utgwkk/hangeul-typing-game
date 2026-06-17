@@ -42,6 +42,22 @@ describe('syllableToKeys', () => {
     // ㄺ = ㄹ(f) + ㄱ(r)
     expect(syllableToKeys('닭')).toBe('ekfr');
   });
+
+  it('字母モード: 単独子音 ㄱ → r', () => {
+    expect(syllableToKeys('ㄱ')).toBe('r');
+  });
+
+  it('字母モード: 激音子音 ㄲ → R（Shift）', () => {
+    expect(syllableToKeys('ㄲ')).toBe('R');
+  });
+
+  it('字母モード: 単独母音 ㅏ → k', () => {
+    expect(syllableToKeys('ㅏ')).toBe('k');
+  });
+
+  it('字母モード: 単独母音 ㅣ → l', () => {
+    expect(syllableToKeys('ㅣ')).toBe('l');
+  });
 });
 
 describe('countEnteredKeys', () => {
