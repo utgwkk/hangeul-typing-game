@@ -10,6 +10,8 @@
     "selectLanguage": "언어"
   },
   "mode": {
+    "jamo": "자모",
+    "jamoDesc": "자모 하나씩 연습",
     "syllable": "글자",
     "syllableDesc": "글자 하나씩 연습",
     "word": "단어",

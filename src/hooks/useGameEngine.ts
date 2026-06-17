@@ -146,6 +146,9 @@ export function useGameEngine(): UseGameEngineReturn {
             const expectedJamo = computeNextJamo(prompt, prev.automaton)
             // If expectedJamo is null (syllable complete, etc.) allow through as a safety valve.
             inputIsCorrect = expectedJamo === null || jamo === expectedJamo
+          } else if (targetChar && /[ㄱ-ㅣ]/.test(targetChar)) {
+            // Jamo mode: single jamo target, one keystroke per prompt.
+            inputIsCorrect = jamo === targetChar
           } else {
             // Target is non-Hangul but user pressed a jamo key.
             inputIsCorrect = false
