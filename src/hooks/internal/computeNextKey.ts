@@ -109,6 +109,13 @@ export function computeNextKey(
 
   // Space / punctuation
   if (targetChar === ' ') return { code: 'Space', shift: false }
+
+  // Jamo mode: single jamo character (U+3131–U+3163)
+  if (/[ㄱ-ㅣ]/.test(targetChar)) {
+    const keyInfo = jamoToKey(targetChar)
+    return keyInfo ? { code: keyInfo.code, shift: keyInfo.shift } : { code: null, shift: false }
+  }
+
   if (!/[가-힣]/.test(targetChar)) return { code: null, shift: false }
 
   const nextJamo = computeNextJamo(prompt, automaton)

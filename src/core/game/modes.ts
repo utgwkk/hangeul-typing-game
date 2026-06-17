@@ -2,9 +2,10 @@ import type { Prompt } from '../../data/types';
 import { SYLLABLES } from '../../data/syllables';
 import { WORDS } from '../../data/words';
 import { SENTENCES } from '../../data/sentences';
+import { JAMO_PROMPTS } from '../../data/jamo';
 
-/** 練習モードの識別子（音節 / 単語 / 文章）。 */
-export type ModeId = 'syllable' | 'word' | 'sentence';
+/** 練習モードの識別子（字母 / 音節 / 単語 / 文章）。 */
+export type ModeId = 'jamo' | 'syllable' | 'word' | 'sentence';
 
 /** お題の取り出し方: ランダム or 順番。 */
 export type SelectionStrategy = 'random' | 'sequential';
@@ -50,6 +51,13 @@ const SENTENCE_PROMPTS: readonly Prompt[] = SENTENCES.map((s) => ({
 
 /** 各モードの設定定義。 */
 export const MODES: Readonly<Record<ModeId, ModeConfig>> = {
+  jamo: {
+    id: 'jamo',
+    prompts: JAMO_PROMPTS,
+    selection: 'random',
+    progress: { type: 'timeLimit', seconds: 60 },
+    comboExtension: { interval: 15, bonusSeconds: 3 },
+  },
   syllable: {
     id: 'syllable',
     prompts: SYLLABLE_PROMPTS,
@@ -74,7 +82,7 @@ export const MODES: Readonly<Record<ModeId, ModeConfig>> = {
 };
 
 /** モード識別子の一覧（UI のモード選択などで使用）。 */
-export const MODE_IDS: readonly ModeId[] = ['syllable', 'word', 'sentence'];
+export const MODE_IDS: readonly ModeId[] = ['jamo', 'syllable', 'word', 'sentence'];
 
 /** 識別子からモード設定を取得する。 */
 export function getMode(id: ModeId): ModeConfig {

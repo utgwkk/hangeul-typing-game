@@ -8,8 +8,8 @@ import {
 } from '../modes';
 
 describe('MODES', () => {
-  it('defines all three modes', () => {
-    expect(MODE_IDS).toEqual(['syllable', 'word', 'sentence']);
+  it('defines all four modes', () => {
+    expect(MODE_IDS).toEqual(['jamo', 'syllable', 'word', 'sentence']);
     for (const id of MODE_IDS) {
       expect(MODES[id].id).toBe(id);
     }

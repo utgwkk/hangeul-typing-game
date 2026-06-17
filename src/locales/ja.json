@@ -10,6 +10,8 @@
     "selectLanguage": "言語"
   },
   "mode": {
+    "jamo": "字母",
+    "jamoDesc": "字母を1つずつ練習",
     "syllable": "音節",
     "syllableDesc": "1音節ずつ練習",
     "word": "単語",
